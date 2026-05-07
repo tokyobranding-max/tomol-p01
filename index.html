@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>TOMOL原体験発掘メンター</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="原体験メモ">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">
+            <span></span>
+          </div>
+          <div>
+            <p class="brand-kicker">TOMOL</p>
+            <h1>原体験発掘メンター</h1>
+          </div>
+        </div>
+
+        <section class="progress-panel">
+          <div class="progress-copy">
+            <p id="stepLabel">ステップ1/5</p>
+            <h2 id="stepTitle">違和感と偏愛</h2>
+          </div>
+          <div class="progress-track" aria-label="進捗">
+            <div id="progressBar"></div>
+          </div>
+          <p id="remainingText" class="remaining">あと4ステップ</p>
+        </section>
+
+        <section class="memo-panel">
+          <div class="panel-head">
+            <h2>原体験メモ</h2>
+            <button class="icon-button" id="resetButton" type="button" title="リセット" aria-label="リセット">↺</button>
+          </div>
+          <dl class="memo-list">
+            <div>
+              <dt>違和感・偏愛</dt>
+              <dd id="memoDiscomfort">まだ見つかっていません</dd>
+            </div>
+            <div>
+              <dt>原体験候補</dt>
+              <dd id="memoExperience">まだ見つかっていません</dd>
+            </div>
+            <div>
+              <dt>価値観</dt>
+              <dd id="memoValues">まだ見つかっていません</dd>
+            </div>
+            <div>
+              <dt>届けたい相手</dt>
+              <dd id="memoTarget">まだ見つかっていません</dd>
+            </div>
+            <div>
+              <dt>社会実装テーマ</dt>
+              <dd id="memoImpact">まだ見つかっていません</dd>
+            </div>
+          </dl>
+        </section>
+
+        <div class="heat-card" aria-hidden="true">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+
+        <div class="model-note">
+          <span>モデル</span>
+          <strong>claude-sonnet</strong>
+          <span>推奨設定</span>
+          <strong>temperature 0.8 - 1.0</strong>
+        </div>
+
+        <p class="project-note">© TOMOL PROJECT</p>
+      </aside>
+
+      <main class="workspace">
+        <header class="topbar">
+          <div>
+            <p class="mission">未来を創る若者の、情熱に火を灯す。</p>
+            <h2 id="questionTitle">君だけの「原体験」を探しにいこう。</h2>
+          </div>
+          <div class="top-actions">
+            <button id="examplesButton" class="secondary-button" type="button">事例</button>
+            <button id="exportButton" class="primary-button" type="button">出力</button>
+          </div>
+          <nav class="topic-tabs" aria-label="内省テーマ">
+            <span>違和感</span>
+            <span>記憶</span>
+            <span>価値観</span>
+            <span>火種</span>
+            <span>WHY</span>
+          </nav>
+        </header>
+
+        <section class="chat-panel" aria-label="対話">
+          <div id="chatLog" class="chat-log"></div>
+
+          <form id="chatForm" class="composer">
+            <textarea
+              id="userInput"
+              rows="3"
+              placeholder="君の言葉で、思い出せる範囲で大丈夫。"
+              aria-label="回答入力"
+            ></textarea>
+            <button class="send-button" type="submit" aria-label="送る">
+              <span>△</span>
+              送る
+            </button>
+          </form>
+        </section>
+      </main>
+
+      <aside class="story-panel" aria-label="WHYストーリー">
+        <div class="panel-head">
+          <h2>WHYストーリー</h2>
+          <button id="copyStoryButton" class="icon-button" type="button" title="コピー" aria-label="コピー">⧉</button>
+        </div>
+        <div id="storyOutput" class="story-output">
+          ステップが進むと、ここに君のWHYが立ち上がってきます。
+        </div>
+        <div class="chips" id="stepChips" aria-label="ステップ一覧"></div>
+      </aside>
+    </div>
+
+    <dialog id="examplesDialog">
+      <div class="dialog-head">
+        <h2 id="examplesTitle">事例</h2>
+        <button class="icon-button" id="closeExamplesButton" type="button" aria-label="閉じる">×</button>
+      </div>
+      <div id="examplesList" class="examples-list"></div>
+    </dialog>
+
+    <dialog id="exportDialog">
+      <div class="dialog-head">
+        <h2>出力</h2>
+        <button class="icon-button" id="closeExportButton" type="button" aria-label="閉じる">×</button>
+      </div>
+      <textarea id="exportText" class="export-text" readonly></textarea>
+      <button id="copyExportButton" class="primary-button wide-button" type="button">コピー</button>
+    </dialog>
+
+    <script src="app.js"></script>
+  </body>
+</html>
